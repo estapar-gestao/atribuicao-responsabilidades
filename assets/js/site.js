@@ -220,7 +220,7 @@ function montaRodape() {
   $('ft-fonte').textContent = 'Fonte: ' + SITE.fonte + ' · Atualizado em ' + SITE.atualizadoEm + (SITE.versao ? ' · Versão ' + SITE.versao : '');
   $('ft-area').textContent = 'Orientação e Atribuição de Responsabilidades · ' + SITE.area + '. Responsável pelo conteúdo: ' + SITE.contato + '.';
   $('ft-uso').textContent = 'Estapar · Uso interno · © ' + new Date().getFullYear();
-  $('h-area').textContent = 'Orientação e atribuição de responsabilidades · ' + SITE.area;
+  $('h-area').textContent = 'Orientação e Atribuição de Responsabilidades · ' + SITE.area;
 }
 function montaPrazos() {
   $('prz').innerHTML = (typeof PRAZOS === 'undefined' ? [] : PRAZOS).map(function (p) {
