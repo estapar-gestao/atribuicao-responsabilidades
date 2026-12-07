@@ -218,7 +218,7 @@ function montaRodape() {
   ATIVIDADES.forEach(function (a) { a.links.forEach(function (l) { if (li.length < 5 && !vistos[l.t] && !l.rede) { vistos[l.t] = 1; li.push('<li><a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + ' ↗</a></li>'); } }); });
   $('ft-links').innerHTML = li.join('');
   $('ft-fonte').textContent = 'Fonte: ' + SITE.fonte + ' · Atualizado em ' + SITE.atualizadoEm + (SITE.versao ? ' · Versão ' + SITE.versao : '');
-  $('ft-area').textContent = 'Orientação e atribuição de responsabilidades · ' + SITE.area + '. Responsável pelo conteúdo: ' + SITE.contato + '.';
+  $('ft-area').textContent = 'Orientação e Atribuição de Responsabilidades · ' + SITE.area + '. Responsável pelo conteúdo: ' + SITE.contato + '.';
   $('ft-uso').textContent = 'Estapar · Uso interno · © ' + new Date().getFullYear();
   $('h-area').textContent = 'Orientação e atribuição de responsabilidades · ' + SITE.area;
 }
@@ -344,5 +344,12 @@ if (!reduce) document.querySelector('.hero').addEventListener('mousemove', funct
 
 /* ---------- início ---------- */
 estacionamento(); montaAvisos(); lerUrl(); montaGaragens(); montaPrazos(); montaDuvidas(); montaRodape(); atualiza(); aoRolar(); observar();
+/* chamado pelo ao-vivo.js quando a planilha traz conteúdo novo */
+window.estRefaz = function (leve) {
+  if (leve) { montaRodape(); return; }
+  NOMES_GAR = GARAGENS.map(function (g) { return g.nome; });
+  if (F.g && NOMES_GAR.indexOf(F.g) < 0) F.g = '';
+  montaAvisos(); montaGaragens(); montaPrazos(); montaRodape(); atualiza(); observar();
+};
 if (location.search && location.hash === '#rotina') setTimeout(function () { irPara('rotina'); }, 300);
 })();
