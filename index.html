@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/quadro-cargos.css">
 </head>
 <body>
 
@@ -28,6 +29,7 @@
     <a class="logo" href="#inicio" aria-label="Estapar — início"><img src="assets/img/estapar.png" alt="Estapar" width="330" height="206"></a>
     <nav class="menu" id="menu" aria-label="Menu principal">
       <a href="#rotina">Minha rotina</a>
+      <a href="#cargos">Por cargo</a>
       <a href="#prazos">Prazos</a>
       <a href="#garagens">Garagens</a>
       <a href="#links">Links</a>
@@ -96,6 +98,25 @@
   </div>
 </section>
 
+<!-- ================= QUADRO POR CARGO ================= -->
+<section id="cargos">
+  <div class="wrap">
+    <div class="sec-h rv"><span class="eyebrow esc">Quadro por cargo</span><h2>Quem faz o quê: Liderança, Analista e Supervisão</h2><p>Uma linha por tarefa e uma coluna por cargo, como numa planilha. O ✓ mostra de quem é a responsabilidade e com que frequência.</p></div>
+    <div class="qc-bar">
+      <select id="qc-d" aria-label="Departamento"></select>
+      <select id="qc-p" aria-label="Periodicidade"></select>
+      <input id="qc-q" type="search" placeholder="Buscar tarefa ou sistema…" aria-label="Buscar no quadro">
+      <button class="qc-btn" id="qc-lim" type="button" hidden>Limpar filtros</button>
+      <button class="qc-btn" id="qc-det" type="button" aria-pressed="true">Ocultar detalhes</button>
+      <button class="qc-btn pri" id="qc-copiar" type="button">Copiar para planilha</button>
+      <button class="qc-btn" id="qc-csv" type="button">Baixar CSV</button>
+      <span class="qc-n" id="qc-n" aria-live="polite"></span>
+    </div>
+    <div class="qc-wrap" id="qc-tab" role="region" aria-label="Quadro de responsabilidades por cargo" tabindex="0"></div>
+    <p class="qc-dica">Dica: no celular cada tarefa vira um cartão com os cargos empilhados. Os dados acompanham a planilha automaticamente.</p>
+  </div>
+</section>
+
 <!-- ================= PRAZOS ================= -->
 <section id="prazos">
   <div class="wrap">
@@ -139,7 +160,7 @@
         <p style="margin:0;max-width:40ch" id="ft-area"></p>
         <div class="mc"><span class="ep"><img src="assets/img/esta-power.jpg" alt="Esta Power"></span><img class="gptw" src="assets/img/gptw.png" alt="Great Place to Work certificada"></div>
       </div>
-      <div><h4>Navegue</h4><ul><li><a href="#rotina">Minha rotina</a></li><li><a href="#prazos">Prazos</a></li><li><a href="#garagens">Garagens</a></li><li><a href="#links">Central de links</a></li><li><a href="#duvidas">Dúvidas</a></li><li><a href="apoio/">Documentos de apoio</a></li></ul></div>
+      <div><h4>Navegue</h4><ul><li><a href="#rotina">Minha rotina</a></li><li><a href="#cargos">Quadro por cargo</a></li><li><a href="#prazos">Prazos</a></li><li><a href="#garagens">Garagens</a></li><li><a href="#links">Central de links</a></li><li><a href="#duvidas">Dúvidas</a></li><li><a href="apoio/">Documentos de apoio</a></li></ul></div>
       <div><h4>Mais usados</h4><ul id="ft-links"></ul></div>
     </div>
     <div class="copy"><span id="ft-fonte"></span><span id="ft-uso">Estapar · uso interno</span></div>
@@ -160,5 +181,6 @@
 <script src="dados.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/ao-vivo.js"></script>
+<script src="assets/js/quadro-cargos.js"></script>
 </body>
 </html>
