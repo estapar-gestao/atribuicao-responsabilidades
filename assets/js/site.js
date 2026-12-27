@@ -152,19 +152,53 @@ function tarefa(a, per) {
   else h += '<div class="semlink">Sem link direto: faça pelo sistema indicado acima.</div>';
   return h + '</div></article>';
 }
+/* cartão de uma tarefa dentro da coluna de um cargo */
+function cartaoCargo(a, cargo) {
+  var ps = a.papeis.filter(function (p) { return p.r === cargo && (!F.p || p.p.indexOf(F.p) >= 0); });
+  var h = '<article class="tarefa tc rv"><div class="t-corpo"><div class="t-top"><span class="dept">' + esc(a.dept) + '</span>' + (a.novo ? '<span class="novo">NOVO</span>' : '') + '</div>';
+  h += '<h4>' + esc(a.titulo) + '</h4>' + (a.sub ? '<p class="t-sub">' + esc(a.sub) + '</p>' : '');
+  ps.forEach(function (p) {
+    h += '<div class="tc-p"><div class="tc-per">' + p.p.map(chipPer).join('') + (p.tag ? '<span class="tg">' + esc(p.tag) + '</span>' : '') + '</div>' +
+      (p.o ? '<p>' + esc(p.o) + '</p>' : '<p style="color:var(--mute)">Acompanhar e atualizar no local indicado abaixo.</p>') + '</div>';
+  });
+  if (a.janelas && a.janelas.length) h += '<div class="jans">' + a.janelas.map(janelaHtml).join('') + '</div>';
+  if (a.nota) h += '<div class="nota">' + a.nota + '</div>';
+  if (a.prazo) h += '<div class="prazo">' + RELOGIO + '<span>' + a.prazo + '</span></div>';
+  if (a.escl) h += '<details class="escl"><summary>Contatos e orientações</summary><div class="rich">' + a.escl + '</div></details>';
+  h += '</div><div class="t-onde"><span class="tt">Onde fazer</span>';
+  if (a.sis && a.sis.length) h += '<div class="sis">' + a.sis.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div>';
+  if (a.links.length) h += a.links.map(function (l) {
+    return '<a class="lk" href="' + esc(urlDoLink(l)) + '" target="_blank" rel="noopener"><span class="ic">' + ICO[l.k] + '</span><span class="tx">' + (/^(abrir|solicitar|brsupply|chamado)/i.test(l.t) ? '' : 'Abrir ') + esc(l.t) + (l.rede ? '<span class="rede">Só na rede Estapar / VPN</span>' : '') + '</span>' + SETA + '</a>';
+  }).join('');
+  else h += '<div class="semlink">Sem link direto: faça pelo sistema indicado acima.</div>';
+  return h + '</div></article>';
+}
+/* ordem dentro da coluna: o que é mais frequente vem primeiro */
+function ordemPer(a, cargo) {
+  var m = 9; a.papeis.forEach(function (p) { if (p.r === cargo) p.p.forEach(function (x) { var i = PERS.map(function (y) { return y.k; }).indexOf(x); if (i >= 0 && i < m) m = i; }); });
+  return m;
+}
 function montaRotina() {
   var lista = ATIVIDADES.filter(function (a) { return atende(a, false); });
-  var per = F.p ? PERS.filter(function (p) { return p.k === F.p; }) : PERS;
+  var cargos = F.r ? [F.r] : RESPS;
   var h = '';
-  per.forEach(function (p) {
-    var itens = lista.filter(function (a) { return persDe(a, F.r).indexOf(p.k) >= 0; });
-    if (!itens.length && F.q) return;
-    h += '<div class="faixa-per"><div class="fp-h rv"><span class="bolha" style="--c:' + p.c + ';--t:' + p.tc + '">' + p.b + '</span><div><h3>' + p.t + '</h3><small>' + p.s + '</small></div><span class="lane"></span><span class="q">' + itens.length + ' tarefa' + (itens.length === 1 ? '' : 's') + '</span></div><div class="tarefas">';
-    h += itens.length ? itens.map(function (a) { return tarefa(a, p.k); }).join('') :
-      '<div class="vaz">Nenhuma rotina ' + p.s.replace('Rotina ', '').toLowerCase() + (F.r ? ' para <b>' + esc(F.r) + '</b>' : '') + ' na planilha no momento.</div>';
-    h += '</div></div>';
+  /* tarefas que valem para todos os cargos (sem responsável específico) */
+  var todos = lista.filter(function (a) { return a.todos || !a.papeis.length; });
+  if (todos.length) {
+    h += '<div class="faixa-todos"><div class="fp-h rv"><span class="bolha" style="--c:#9AA3A8;--t:#fff">!</span><div><h3>Para todos os cargos</h3><small>Vale para toda a equipe da operação</small></div><span class="lane"></span><span class="q">' + todos.length + ' tarefa' + (todos.length === 1 ? '' : 's') + '</span></div><div class="tarefas tarefas-todos">' +
+      todos.map(function (a) { return tarefa(a, (a.per && a.per[0]) || 'Quando necessário'); }).join('') + '</div></div>';
+  }
+  /* uma coluna por cargo, abaixo de todas as obrigações */
+  h += '<div class="cols' + (cargos.length === 1 ? ' um' : '') + '">';
+  cargos.forEach(function (c) {
+    var itens = lista.filter(function (a) { return !a.todos && a.papeis.some(function (p) { return p.r === c && (!F.p || p.p.indexOf(F.p) >= 0); }); })
+      .sort(function (x, y) { return ordemPer(x, c) - ordemPer(y, c); });
+    h += '<section class="col" style="--c:' + COR_R[c] + '" aria-label="' + esc(c) + '"><div class="col-h"><i></i><h3>' + esc(c) + '</h3><span class="q">' + itens.length + ' tarefa' + (itens.length === 1 ? '' : 's') + '</span></div><div class="tarefas">';
+    h += itens.length ? itens.map(function (a) { return cartaoCargo(a, c); }).join('') : '<div class="vaz">Nenhuma tarefa para <b>' + esc(c) + '</b> nesta visão.</div>';
+    h += '</div></section>';
   });
-  if (!h) h = '<div class="vaz"><b>Nada encontrado para “' + esc(F.q) + '”.</b><br>Tente outra palavra ou limpe a busca.</div>';
+  h += '</div>';
+  if (!lista.length) h = '<div class="vaz"><b>Nada encontrado' + (F.q ? ' para “' + esc(F.q) + '”' : '') + '.</b><br>Tente outra palavra ou limpe os filtros.</div>';
   $('faixas').innerHTML = h;
   var titulo = F.p ? perDef(F.p).t : 'O que fazer em cada período';
   $('r-tit').textContent = titulo;
