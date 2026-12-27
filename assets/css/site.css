@@ -338,3 +338,27 @@ footer{background:var(--dark);color:var(--dmute);padding:56px 0 30px;font-size:1
 .escl[open] summary::after{content:"–"}
 .escl .rich{padding:0 14px 10px;font-size:13.5px}
 .escl .rich p{margin:0 0 8px}.escl .rich a{color:var(--ink);font-weight:600;text-decoration:underline}
+
+/* ===== Rotina em colunas por cargo (Liderança | Analista | Supervisão) ===== */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.cols.um{grid-template-columns:minmax(0,1fr)}
+.col{background:var(--bg);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:20px;padding:14px;min-width:0}
+.col-h{display:flex;align-items:center;gap:10px;padding:4px 6px 14px}
+.col-h i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.col-h h3{margin:0;font-size:19px}
+.col-h .q{margin-left:auto;font-size:12.5px;color:var(--mute);font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 11px;white-space:nowrap}
+.col .tarefas{gap:14px}
+.tarefa.tc{grid-template-columns:1fr}
+.tc::before{background:var(--c,var(--brand))}
+.col .tc::before{background:var(--c)}
+.tc .t-corpo{padding:18px 18px 16px 22px}
+.tc h4{font-size:16.5px}
+.tc .t-onde{border-left:0;border-top:1px solid var(--line)}
+.tc-p{margin-top:14px}
+.tc-p+.tc-p{padding-top:12px;border-top:1px dashed var(--line)}
+.tc-per{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:6px}
+.tc-per .tg{font-size:11px;font-weight:600;border:1.5px solid var(--c,#9AA3A8);border-radius:999px;padding:0 8px;background:#fff}
+.tc-p p{margin:0;font-size:14px}
+.faixa-todos{margin-bottom:34px}
+.tarefas-todos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+@media (max-width:1100px){.cols{grid-template-columns:1fr}}
